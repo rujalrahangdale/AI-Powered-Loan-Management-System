@@ -1,0 +1,46 @@
+# Environment files
+**/.env
+**/.env.*
+!**/.env.example
+
+# Virtual environments and Python caches
+.venv/
+venv/
+**/venv/
+**/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+coverage.xml
+coverage/
+**/coverage/
+
+# Local databases and scan output
+*.db
+*.sqlite
+*.sqlite3
+**/.scannerwork/
+**/tools/
+**/chroma_db/
+**/.scannerwork/
+**/.env.local
+*.pem
+*.key
+**/sonar-*.log
+**/scan_output.txt
+**/backend-sonar-phase4-scan/
+*.log
+
+# Cached Office presentation resources
+*.pptx_files/
+
+# JavaScript dependencies and build output
+node_modules/
+dist/
+build/
+
+# Local tooling
+.vscode/
+.DS_Store
+Thumbs.db

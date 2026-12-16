@@ -1,0 +1,14 @@
+{
+  "name": "loan-app-gateway",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Single URL gateway for POC-01 phases",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "http-proxy-middleware": "^3.0.2"
+  }
+}

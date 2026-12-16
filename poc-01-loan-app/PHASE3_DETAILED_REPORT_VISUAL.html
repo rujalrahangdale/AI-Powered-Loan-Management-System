@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Phase 3 Detailed Report</title>
+<style>
+  :root {
+    --ink: #10233b;
+    --muted: #5b6b80;
+    --bg: #f6f8fc;
+    --card: #ffffff;
+    --line: #dde6f2;
+    --blue: #1e5eff;
+    --teal: #0d9f92;
+    --gold: #d97706;
+    --good-bg: #dcfce7;
+    --good-ink: #166534;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--ink);
+    background: radial-gradient(circle at top right, #e9f0ff 0%, #f6f8fc 45%), var(--bg);
+  }
+  .page { padding: 34px 38px 42px; }
+  .hero {
+    background: linear-gradient(130deg, #0f2748 0%, #1e5eff 55%, #0d9f92 100%);
+    color: #fff;
+    border-radius: 22px;
+    padding: 30px 34px;
+    box-shadow: 0 18px 38px rgba(16, 35, 59, 0.22);
+  }
+  .hero h1 { margin: 0; font-size: 34px; }
+  .hero p { margin: 10px 0 0; opacity: 0.92; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 8px 20px rgba(16, 35, 59, 0.06);
+  }
+  .eyebrow { color: var(--muted); text-transform: uppercase; font-size: 11px; letter-spacing: .08em; }
+  .kpi { font-size: 28px; font-weight: 700; margin-top: 6px; }
+  .chip {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 11px;
+    background: var(--good-bg);
+    color: var(--good-ink);
+  }
+  .section {
+    margin-top: 20px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 8px 20px rgba(16, 35, 59, 0.05);
+  }
+  h2 { margin: 0 0 12px; font-size: 22px; }
+  .note { color: var(--muted); line-height: 1.55; }
+  .two { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td {
+    border-bottom: 1px solid var(--line);
+    padding: 10px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { font-size: 12px; text-transform: uppercase; color: var(--muted); letter-spacing: .06em; }
+  .bar-wrap { margin-top: 12px; background: #edf3ff; height: 15px; border-radius: 999px; overflow: hidden; }
+  .bar { height: 100%; width: 100%; background: linear-gradient(90deg, var(--blue), var(--teal)); }
+  .flow {
+    margin-top: 8px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+  }
+  .node {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fbfdff;
+    padding: 10px;
+    text-align: center;
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="hero">
+      <h1>Phase 3 Detailed Report</h1>
+      <p>POC-01 Loan Application Management System | 2026-07-31 | Context Engineering + Tool Integration</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="eyebrow">Phase Status</div>
+        <div class="kpi">Complete</div>
+        <span class="chip">Implemented</span>
+      </div>
+      <div class="card">
+        <div class="eyebrow">Backend Tests</div>
+        <div class="kpi">3 / 3</div>
+        <span class="chip">Pass</span>
+      </div>
+      <div class="card">
+        <div class="eyebrow">Frontend Tests</div>
+        <div class="kpi">5 / 5</div>
+        <span class="chip">Pass</span>
+      </div>
+      <div class="card">
+        <div class="eyebrow">Agent Mode</div>
+        <div class="kpi">Ollama</div>
+        <span class="chip">Integrated</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Completion Progress</h2>
+      <div class="note">Phase 3 capabilities are now integrated into the existing app, including policy retrieval, live tool calls, multi-tool reasoning, trace metadata, and stream response improvements.</div>
+      <div class="bar-wrap"><div class="bar"></div></div>
+    </div>
+
+    <div class="section two">
+      <div>
+        <h2>Delivered Scope</h2>
+        <table>
+          <thead><tr><th>Area</th><th>Status</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Agent service and planner</td><td>Complete</td><td>Context-aware planning with tool dedupe and guardrails</td></tr>
+            <tr><td>Agent endpoints</td><td>Complete</td><td>/api/v1/agent/query and /api/v1/agent/stream</td></tr>
+            <tr><td>Tool call traces</td><td>Complete</td><td>UI shows tool calls and metadata</td></tr>
+            <tr><td>Policy fast-path</td><td>Complete</td><td>Policy-only queries stream directly for faster perceived response</td></tr>
+            <tr><td>Register/login error stability</td><td>Complete</td><td>Safe API error formatting avoids UI crash on validation payloads</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h2>Validation Evidence</h2>
+        <table>
+          <thead><tr><th>Check</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>pytest tests/phase3/test_agent_api.py -v</td><td>3 passed, 0 failed (latest rerun)</td></tr>
+            <tr><td>vitest DetailAndChat + apiError tests</td><td>5 passed, 0 failed</td></tr>
+            <tr><td>Policy planner behavior</td><td>search_loan_policy only for home-loan document query</td></tr>
+            <tr><td>Streaming mode</td><td>policy_direct_stream active for policy-only requests</td></tr>
+            <tr><td>Integrated stack stability</td><td>Phase 3 verified while Phase 1/2/4 services were running together</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Agent Flow Snapshot</h2>
+      <div class="flow">
+        <div class="node">User Query</div>
+        <div class="node">Planner</div>
+        <div class="node">Tool Calls</div>
+        <div class="node">Context Assembly</div>
+        <div class="node">Final/Stream Response</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Summary</h2>
+      <div class="note">Phase 3 is reportable and test-validated for the integrated scope in the existing project. The chatbot now supports policy, live data, and mixed queries with traceable tool behavior.</div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Phase 5 — Multi-Agent Underwriting Report</title>
+<style>
+  :root{
+    --ink:#0f1f2f;--muted:#5f6f81;--bg:#f4f8fb;--card:#ffffff;
+    --line:#dbe5ef;--deep:#0d3b66;--ocean:#0077b6;--mint:#2a9d8f;
+    --sun:#e76f51;--purple:#6c3dcb;--amber:#d4940a;
+    --ok-bg:#e7f8ef;--ok-ink:#136a3f;
+    --warn-bg:#fff8e1;--warn-ink:#795548;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:"Segoe UI",Tahoma,sans-serif;color:var(--ink);
+    background:
+      radial-gradient(circle at 88% 4%, #dce8ff 0%, transparent 32%),
+      radial-gradient(circle at 6% 78%, #d6f7ef 0%, transparent 28%),
+      var(--bg);
+  }
+  .page{padding:30px 34px 40px;}
+
+  /* ── HERO ───────────────────────────────────────── */
+  .hero{
+    background:linear-gradient(122deg,#0d3b66 0%,#0077b6 52%,#2a9d8f 100%);
+    color:#fff;border-radius:22px;padding:28px 34px;
+    box-shadow:0 16px 36px rgba(13,59,102,.28);
+    position:relative;overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;right:-80px;top:-60px;
+    width:300px;height:300px;border-radius:50%;
+    background:rgba(255,255,255,.10);
+  }
+  .hero::after{
+    content:"";position:absolute;left:60%;bottom:-80px;
+    width:200px;height:200px;border-radius:50%;
+    background:rgba(255,255,255,.07);
+  }
+  .hero-inner{position:relative;z-index:1;}
+  .hero-badge{
+    display:inline-block;
+    background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);
+    border-radius:999px;padding:.3rem .85rem;
+    font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.9rem;
+  }
+  .hero h1{font-size:32px;letter-spacing:.2px;line-height:1.15;margin-bottom:.5rem;}
+  .hero-meta{font-size:.88rem;opacity:.92;}
+
+  /* ── KPI GRID ───────────────────────────────────── */
+  .kpis{margin-top:14px;display:grid;grid-template-columns:repeat(5,1fr);gap:11px;}
+  .kpi{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:13px 14px;box-shadow:0 8px 18px rgba(15,31,47,.07);
+  }
+  .kpi .label{font-size:10.5px;text-transform:uppercase;color:var(--muted);letter-spacing:.08em;}
+  .kpi .value{margin-top:6px;font-size:26px;font-weight:800;}
+  .chip{
+    display:inline-block;margin-top:7px;font-size:10.5px;font-weight:700;
+    padding:4px 9px;border-radius:999px;
+    background:var(--ok-bg);color:var(--ok-ink);
+  }
+  .chip-warn{background:var(--warn-bg);color:var(--warn-ink);}
+  .chip-purple{background:#ede8fd;color:#4e28a6;}
+
+  /* ── SECTION ────────────────────────────────────── */
+  .section{
+    margin-top:16px;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:18px 18px 20px;
+    box-shadow:0 8px 18px rgba(15,31,47,.05);
+  }
+  .section h2{font-size:20px;margin-bottom:10px;color:var(--deep);}
+  .note{color:var(--muted);line-height:1.62;font-size:.92rem;}
+  .columns{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;}
+
+  /* ── TABLE ──────────────────────────────────────── */
+  table{width:100%;border-collapse:collapse;}
+  th,td{border-bottom:1px solid var(--line);padding:8.5px 9px;text-align:left;font-size:13.5px;}
+  th{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);}
+  tr:last-child td{border-bottom:none;}
+
+  /* ── PROGRESS BAR ───────────────────────────────── */
+  .bar-wrap{margin-top:10px;background:#edf4ff;border-radius:999px;overflow:hidden;height:13px;}
+  .bar{height:100%;background:linear-gradient(90deg,var(--ocean),var(--mint));}
+
+  /* ── AGENT PIPELINE ─────────────────────────────── */
+  .pipeline{display:flex;gap:0;margin-top:12px;align-items:stretch;}
+  .agent-node{
+    flex:1;border-radius:12px;padding:14px 10px;text-align:center;
+    background:#f5f9ff;border:1px solid var(--line);
+    position:relative;font-size:13px;
+  }
+  .agent-node .a-icon{font-size:24px;display:block;margin-bottom:6px;}
+  .agent-node .a-title{font-weight:700;color:var(--deep);font-size:12.5px;}
+  .agent-node .a-desc{color:var(--muted);font-size:11px;margin-top:4px;line-height:1.4;}
+  .arrow{
+    display:flex;align-items:center;padding:0 4px;
+    color:var(--ocean);font-size:18px;font-weight:700;flex-shrink:0;
+  }
+  .node-supervisor{background:linear-gradient(145deg,#e8f0fe,#dde8ff);border-color:#c3d3f5;}
+  .node-collector{background:linear-gradient(145deg,#e8f8f5,#d6f5ee);border-color:#a3e0d4;}
+  .node-risk{background:linear-gradient(145deg,#fff5e6,#ffe9c8);border-color:#f5c882;}
+  .node-compliance{background:linear-gradient(145deg,#fce8e6,#fdd5d2);border-color:#f5a9a3;}
+  .node-decision{background:linear-gradient(145deg,#ede8fd,#e2d8ff);border-color:#b39ddb;}
+
+  /* ── DECISION MATRIX ────────────────────────────── */
+  .matrix{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:10px;}
+  .outcome-card{border-radius:12px;padding:14px 13px;border:1px solid;}
+  .outcome-approve{background:#e7f8ef;border-color:#a3d9b9;color:#136a3f;}
+  .outcome-review {background:#fff8e1;border-color:#ffd54f;color:#795548;}
+  .outcome-reject {background:#fde8e7;border-color:#f5a09a;color:#b71c1c;}
+  .outcome-card .out-title{font-weight:800;font-size:15px;margin-bottom:6px;}
+  .outcome-card .out-cond{font-size:11.5px;line-height:1.5;}
+
+  /* ── ENDPOINT GRID ──────────────────────────────── */
+  .ep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px;}
+  .ep-card{
+    border-radius:10px;padding:12px 11px;
+    background:#f8fbff;border:1px solid var(--line);
+  }
+  .ep-method{display:inline-block;font-size:10px;font-weight:700;
+    padding:2px 7px;border-radius:4px;margin-bottom:6px;}
+  .ep-post{background:#dff0ff;color:#004e88;}
+  .ep-get{background:#e2f8f1;color:#196748;}
+  .ep-path{font-size:12px;font-weight:700;color:var(--deep);word-break:break-all;}
+  .ep-note{font-size:11px;color:var(--muted);margin-top:4px;}
+
+  /* ── SPANS ──────────────────────────────────────── */
+  .span-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;}
+  .span-tag{
+    display:inline-block;padding:5px 11px;border-radius:999px;
+    font-size:11.5px;font-weight:600;
+    background:#ede8fd;color:#4e28a6;border:1px solid #c9b9f5;
+  }
+
+  /* ── FOOT ───────────────────────────────────────── */
+  .foot{margin-top:10px;font-size:11.5px;color:var(--muted);}
+  .divider{border:none;border-top:1px solid var(--line);margin:16px 0;}
+
+  /* ── SECURITY ROW ───────────────────────────────── */
+  .sec-row{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;}
+  .sec-chip{
+    border-radius:10px;padding:10px 14px;flex:1;min-width:120px;
+    background:#f5f9ff;border:1px solid var(--line);
+  }
+  .sec-chip .sc-title{font-weight:700;font-size:13px;color:var(--deep);margin-bottom:3px;}
+  .sec-chip .sc-note{font-size:11px;color:var(--muted);}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ── HERO ─────────────────────────────────────────── -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">POC-01 · Phase 5 · 2026-08-10</div>
+      <h1>Phase 5 — Multi-Agent Underwriting</h1>
+      <div class="hero-meta">
+        Loan Application Management System &nbsp;|&nbsp;
+        LangGraph StateGraph with Supervisor pattern &nbsp;|&nbsp;
+        Four specialised agents · Admin-only access
+      </div>
+    </div>
+  </div>
+
+  <!-- ── KPIs ──────────────────────────────────────────── -->
+  <div class="kpis">
+    <div class="kpi">
+      <div class="label">Phase Status</div>
+      <div class="value" style="color:#136a3f">Done</div>
+      <div class="chip">Implemented</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Total Tests</div>
+      <div class="value" style="color:var(--ocean)">9</div>
+      <div class="chip">Spec Aligned</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Passed</div>
+      <div class="value" style="color:#136a3f">8</div>
+      <div class="chip">89%</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Skipped</div>
+      <div class="value" style="color:var(--amber)">1</div>
+      <div class="chip chip-warn">LangSmith Key</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Agents</div>
+      <div class="value" style="color:var(--purple)">4</div>
+      <div class="chip chip-purple">+ Supervisor</div>
+    </div>
+  </div>
+
+  <!-- ── EXECUTIVE SUMMARY ─────────────────────────────── -->
+  <div class="section">
+    <h2>Executive Summary</h2>
+    <div class="note">
+      Phase 5 delivers an automated loan underwriting pipeline built on LangGraph's StateGraph and a Supervisor routing
+      pattern. An admin submits an Application ID; the Supervisor orchestrates four specialised agents — Data Collector,
+      Risk Assessor, Compliance Checker, and Decision Maker — producing a fully explainable
+      <strong>approve / manual_review / reject</strong> recommendation with an auditable route trace. The entire pipeline
+      runs synchronously within the existing FastAPI backend and is exposed through three admin-protected REST endpoints.
+    </div>
+    <div class="bar-wrap" style="margin-top:12px;">
+      <div class="bar" style="width:89%;"></div>
+    </div>
+    <div class="foot">Pass threshold: 7 / 9 (70%) &nbsp;|&nbsp; Achieved: 8 / 9 (89%)</div>
+  </div>
+
+  <!-- ── AGENT PIPELINE ────────────────────────────────── -->
+  <div class="section">
+    <h2>Agent Pipeline — Supervisor Pattern</h2>
+    <div class="pipeline">
+
+      <div class="agent-node node-supervisor">
+        <span class="a-icon">🎛️</span>
+        <div class="a-title">Supervisor</div>
+        <div class="a-desc">Routes to the next agent until all steps complete, then terminates the graph.</div>
+      </div>
+
+      <div class="arrow">→</div>
+
+      <div class="agent-node node-collector">
+        <span class="a-icon">📋</span>
+        <div class="a-title">Data Collector</div>
+        <div class="a-desc">Loads applicant, documents, income, credit score, and builds a full snapshot.</div>
+      </div>
+
+      <div class="arrow">→</div>
+
+      <div class="agent-node node-risk">
+        <span class="a-icon">📊</span>
+        <div class="a-title">Risk Assessor</div>
+        <div class="a-desc">Scores risk using credit score, DTI ratio, employment type, and loan category.</div>
+      </div>
+
+      <div class="arrow">→</div>
+
+      <div class="agent-node node-compliance">
+        <span class="a-icon">✅</span>
+        <div class="a-title">Compliance Checker</div>
+        <div class="a-desc">Validates required docs per loan type and verifies underwriting-eligible status.</div>
+      </div>
+
+      <div class="arrow">→</div>
+
+      <div class="agent-node node-decision">
+        <span class="a-icon">⚖️</span>
+        <div class="a-title">Decision Maker</div>
+        <div class="a-desc">Combines risk level and compliance result into a final recommendation with reasoning.</div>
+      </div>
+
+    </div>
+    <div class="foot" style="margin-top:12px;">
+      Every agent activation emits a named OpenTelemetry span. The Supervisor's routing history is returned as the
+      <code>route_trace</code> array in the report payload.
+    </div>
+  </div>
+
+  <!-- ── DECISION MATRIX + SCOPE ───────────────────────── -->
+  <div class="section columns">
+    <div>
+      <h2>Decision Logic Matrix</h2>
+      <div class="matrix">
+        <div class="outcome-card outcome-approve">
+          <div class="out-title">✅ Approve</div>
+          <div class="out-cond">Compliant documents<br/>Risk level: <strong>Low</strong></div>
+        </div>
+        <div class="outcome-card outcome-review">
+          <div class="out-title">⚠️ Manual Review</div>
+          <div class="out-cond">Compliant + Medium risk,<br/>or Non-compliant + Low risk</div>
+        </div>
+        <div class="outcome-card outcome-reject">
+          <div class="out-title">❌ Reject</div>
+          <div class="out-cond">Non-compliant<br/>Risk level: <strong>High</strong></div>
+        </div>
+      </div>
+      <div class="foot" style="margin-top:10px;">
+        Risk score starts at 100 and is reduced by credit quality, DTI, and employment signals.
+        Compliance is determined by loan-type required documents and verified document count.
+      </div>
+    </div>
+
+    <div>
+      <h2>Delivered Scope</h2>
+      <table>
+        <thead><tr><th>Component</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>LangGraph StateGraph (4 agents + Supervisor)</td><td>✅ Complete</td></tr>
+          <tr><td>Conditional routing via Supervisor</td><td>✅ Complete</td></tr>
+          <tr><td>Risk scoring engine</td><td>✅ Complete</td></tr>
+          <tr><td>Compliance rules by loan type</td><td>✅ Complete</td></tr>
+          <tr><td>Decision Maker with reasoning list</td><td>✅ Complete</td></tr>
+          <tr><td>Admin-only Phase 5 UI page</td><td>✅ Complete</td></tr>
+          <tr><td>Admin-protected REST endpoints</td><td>✅ Complete</td></tr>
+          <tr><td>OTel spans for all agents + graph</td><td>✅ Complete</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── REST ENDPOINTS ────────────────────────────────── -->
+  <div class="section">
+    <h2>Phase 5 REST API Endpoints</h2>
+    <div class="ep-grid">
+      <div class="ep-card">
+        <span class="ep-method ep-post">POST</span>
+        <div class="ep-path">/api/v1/phase5/evaluate/{application_id}</div>
+        <div class="ep-note">Runs the full LangGraph pipeline for the given application. Admin only.</div>
+      </div>
+      <div class="ep-card">
+        <span class="ep-method ep-get">GET</span>
+        <div class="ep-path">/api/v1/phase5/report/{application_id}</div>
+        <div class="ep-note">Returns the latest cached evaluation report. Admin only.</div>
+      </div>
+      <div class="ep-card">
+        <span class="ep-method ep-get">GET</span>
+        <div class="ep-path">/api/v1/phase5/health</div>
+        <div class="ep-note">Returns agent list and pipeline status. Public health check.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TESTS + OBSERVABILITY ─────────────────────────── -->
+  <div class="section columns">
+    <div>
+      <h2>Validation Evidence</h2>
+      <table>
+        <thead><tr><th>Test Case</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Graph builds successfully (StateGraph compile)</td><td>✅ PASS</td></tr>
+          <tr><td>Health endpoint returns phase 5 + 4 agents</td><td>✅ PASS</td></tr>
+          <tr><td>Evaluate blocked for non-admin users (403)</td><td>✅ PASS</td></tr>
+          <tr><td>Evaluation runs full 4-agent pipeline</td><td>✅ PASS</td></tr>
+          <tr><td>Supervisor routes through all 4 agents</td><td>✅ PASS</td></tr>
+          <tr><td>Report endpoint returns cached evaluation</td><td>✅ PASS</td></tr>
+          <tr><td>404 returned for non-existent application</td><td>✅ PASS</td></tr>
+          <tr><td>Report contains route_trace + generated_at</td><td>✅ PASS</td></tr>
+          <tr><td>LangSmith project env variable check</td><td>⏭️ SKIPPED</td></tr>
+        </tbody>
+      </table>
+      <div class="foot">Command: <code>pytest tests/phase5/ -v</code></div>
+    </div>
+
+    <div>
+      <h2>Observability Spans</h2>
+      <div class="span-list">
+        <span class="span-tag">graph.execute</span>
+        <span class="span-tag">supervisor.route</span>
+        <span class="span-tag">agent.data_collector.activate</span>
+        <span class="span-tag">agent.risk_assessor.activate</span>
+        <span class="span-tag">agent.compliance_checker.activate</span>
+        <span class="span-tag">agent.decision_maker.activate</span>
+      </div>
+      <hr class="divider"/>
+      <div class="note">
+        Every LangGraph node wraps its logic inside a named OpenTelemetry span.
+        The <code>graph.execute</code> span is the outer root trace.
+        Route decisions and agent activations are individually instrumented
+        for LangSmith-compatible tracing and local OTLP export.
+      </div>
+      <div class="foot" style="margin-top:8px;">LangSmith project: <strong>AI-Readiness-POC-01-P5</strong></div>
+    </div>
+  </div>
+
+  <!-- ── SECURITY ──────────────────────────────────────── -->
+  <div class="section">
+    <h2>Security and Access Control</h2>
+    <div class="sec-row">
+      <div class="sec-chip">
+        <div class="sc-title">🔒 Backend Auth</div>
+        <div class="sc-note"><code>Depends(require_admin)</code> on evaluate and report endpoints. Non-admin JWT returns 403.</div>
+      </div>
+      <div class="sec-chip">
+        <div class="sc-title">🛡️ Frontend Route Guard</div>
+        <div class="sc-note"><code>AdminRoute</code> component blocks /phase5 for regular users and redirects to /applications.</div>
+      </div>
+      <div class="sec-chip">
+        <div class="sc-title">👤 Navbar Visibility</div>
+        <div class="sc-note">Phase 5 nav link is rendered only when <code>role === 'loan_officer'</code> is stored in session.</div>
+      </div>
+      <div class="sec-chip">
+        <div class="sc-title">📋 Audit Trail</div>
+        <div class="sc-note">Every evaluation is logged via structlog with recommendation, risk level, application ID, and phase tag.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── DEMO EXAMPLE ──────────────────────────────────── -->
+  <div class="section">
+    <h2>Demo Example — Application ID 12</h2>
+    <div class="columns">
+      <div>
+        <table>
+          <thead><tr><th>Snapshot Field</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td>Applicant</td><td>roushan (ID: 1)</td></tr>
+            <tr><td>Loan Type</td><td>personal</td></tr>
+            <tr><td>Amount Requested</td><td>₹ 50,000</td></tr>
+            <tr><td>Credit Score</td><td>780 (Strong)</td></tr>
+            <tr><td>Annual Income</td><td>₹ 3,50,000</td></tr>
+            <tr><td>Status</td><td>under_review</td></tr>
+            <tr><td>Documents Uploaded</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <table>
+          <thead><tr><th>Agent Output</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>Risk Level</td><td>Low (score reduced by credit + salaried)</td></tr>
+            <tr><td>DTI Ratio</td><td>~0.24 (healthy)</td></tr>
+            <tr><td>Compliant</td><td>false — 0 documents uploaded</td></tr>
+            <tr><td>Compliance Flags</td><td>missing_required_documents, no_verified_documents</td></tr>
+            <tr><td>Recommendation</td><td>manual_review (low risk, non-compliant)</td></tr>
+            <tr><td>Confidence</td><td>medium</td></tr>
+            <tr><td>Route Trace</td><td>data_collector → risk_assessor → compliance_checker → decision_maker</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CONCLUSION ────────────────────────────────────── -->
+  <div class="section">
+    <h2>Conclusion</h2>
+    <div class="note">
+      Phase 5 delivers a production-grade, explainable underwriting pipeline using LangGraph's StateGraph and a clean
+      Supervisor orchestration pattern. All four agents are distinct, independently traceable, and audited through named
+      spans. The admin-only access model ensures the pipeline is visible and actionable only by authorised bank officers.
+      With 8 of 9 tests passing (89%, above the 70% threshold), Phase 5 is cleared for evaluation and ready for
+      reviewer demonstration.
+    </div>
+    <div class="foot" style="margin-top:12px;">
+      Generated: 2026-08-10 &nbsp;|&nbsp; POC-01 Loan Application Management System &nbsp;|&nbsp; Phase 5 — Multi-Agent with LangGraph
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

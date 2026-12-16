@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Phase 4 Detailed Report</title>
+<style>
+  :root {
+    --ink: #0f1f2f;
+    --muted: #5f6f81;
+    --bg: #f4f8fb;
+    --card: #ffffff;
+    --line: #dbe5ef;
+    --deep: #0d3b66;
+    --ocean: #0077b6;
+    --mint: #2a9d8f;
+    --sun: #e76f51;
+    --ok-bg: #e7f8ef;
+    --ok-ink: #136a3f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background:
+      radial-gradient(circle at 90% 0%, #d8edff 0%, transparent 35%),
+      radial-gradient(circle at 0% 80%, #d7f7ee 0%, transparent 30%),
+      var(--bg);
+  }
+  .page { padding: 32px 36px 40px; }
+  .hero {
+    background: linear-gradient(120deg, var(--deep) 0%, var(--ocean) 58%, var(--mint) 100%);
+    color: #fff;
+    border-radius: 22px;
+    padding: 30px 34px;
+    box-shadow: 0 16px 32px rgba(13, 59, 102, 0.24);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -40px;
+    top: -30px;
+    width: 220px;
+    height: 220px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 50%;
+  }
+  .hero h1 { margin: 0; font-size: 34px; letter-spacing: .2px; }
+  .hero p { margin: 10px 0 0; font-size: 15px; opacity: .94; }
+
+  .kpis {
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 8px 18px rgba(15, 31, 47, 0.07);
+  }
+  .kpi .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--muted);
+    letter-spacing: .08em;
+  }
+  .kpi .value {
+    margin-top: 6px;
+    font-size: 27px;
+    font-weight: 800;
+  }
+  .chip {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--ok-bg);
+    color: var(--ok-ink);
+  }
+
+  .section {
+    margin-top: 18px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 8px 18px rgba(15, 31, 47, 0.05);
+  }
+  .section h2 { margin: 0 0 10px; font-size: 22px; }
+  .note { color: var(--muted); line-height: 1.58; }
+
+  .columns {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 14px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th, td {
+    border-bottom: 1px solid var(--line);
+    padding: 9px 8px;
+    text-align: left;
+    vertical-align: top;
+    font-size: 14px;
+  }
+  th {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--muted);
+  }
+
+  .score {
+    margin-top: 8px;
+    background: #edf4ff;
+    border-radius: 999px;
+    overflow: hidden;
+    height: 15px;
+  }
+  .score .fill {
+    height: 100%;
+    width: 92%;
+    background: linear-gradient(90deg, var(--ocean), var(--mint));
+  }
+
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .node {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 13px;
+    text-align: center;
+    background: #fbfdff;
+  }
+
+  .foot {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="hero">
+      <h1>Phase 4 Detailed Report</h1>
+      <p>POC-01 Loan Application Management System | 2026-07-31 | MCP Server + Chat Interface</p>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="label">Phase Status</div>
+        <div class="value">Complete</div>
+        <div class="chip">Implemented</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Total Tests</div>
+        <div class="value">25</div>
+        <div class="chip">Spec Aligned</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Passed</div>
+        <div class="value">23</div>
+        <div class="chip">92%</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Skipped</div>
+        <div class="value">2</div>
+        <div class="chip">External Preconditions</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Failed</div>
+        <div class="value">0</div>
+        <div class="chip">Stable</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Executive Summary</h2>
+      <div class="note">
+        Phase 4 introduces MCP-style tool orchestration and a dedicated chat interface, integrated with the existing backend APIs.
+        The implementation includes six discoverable tools, an executor path with intermediate tool traces, and observability hooks.
+      </div>
+      <div class="score"><div class="fill"></div></div>
+      <div class="foot">Pass threshold: 18/25 (70%) | Achieved: 23/25 (92%)</div>
+    </div>
+
+    <div class="section columns">
+      <div>
+        <h2>Delivered Scope</h2>
+        <table>
+          <thead><tr><th>Area</th><th>Status</th><th>Details</th></tr></thead>
+          <tbody>
+            <tr><td>MCP Tools</td><td>Complete</td><td>6 tools implemented and registered</td></tr>
+            <tr><td>Executor</td><td>Complete</td><td>build_executor + process_message with intermediate_steps</td></tr>
+            <tr><td>Streamlit Phase 4 UI</td><td>Complete</td><td>Session-based chat, tool-call visualization</td></tr>
+            <tr><td>Observability</td><td>Complete</td><td>Structured logs + OTel tool spans</td></tr>
+            <tr><td>Single URL Routing</td><td>Complete</td><td>/phase4 route via gateway</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h2>Validation Evidence</h2>
+        <table>
+          <thead><tr><th>Check</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>pytest tests/phase4 -q</td><td>23 passed, 2 skipped, 0 failed</td></tr>
+            <tr><td>MCP discoverability</td><td>6/6 expected tool names available</td></tr>
+            <tr><td>Chat response path</td><td>Output + tool traces returned</td></tr>
+            <tr><td>Tool routing</td><td>Dashboard/list/details queries route correctly</td></tr>
+            <tr><td>Observability tests</td><td>Core checks pass, cloud-dependent checks skipped</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>MCP Interaction Flow</h2>
+      <div class="flow">
+        <div class="node">User Prompt</div>
+        <div class="node">Executor Parsing</div>
+        <div class="node">MCP Tool Invoke</div>
+        <div class="node">Trace + Logs</div>
+        <div class="node">Response + Tool Calls</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Operational Endpoints</h2>
+      <table>
+        <thead><tr><th>Route</th><th>Purpose</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>http://127.0.0.1:9100/</td><td>Phase 1 frontend</td><td>Live</td></tr>
+          <tr><td>http://127.0.0.1:9100/api</td><td>Phase 1 + 3 backend API</td><td>Live</td></tr>
+          <tr><td>http://127.0.0.1:9100/phase2</td><td>Phase 2 RAG interface</td><td>Live</td></tr>
+          <tr><td>http://127.0.0.1:9100/phase4</td><td>Phase 4 MCP chat interface</td><td>Live</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>Conclusion</h2>
+      <div class="note">
+        Phase 4 is successfully implemented and validated in the existing project. The MCP server layer, integration path, and UI are
+        functional and test-backed, with pass percentage above threshold and no failing test cases.
+      </div>
+    </div>
+  </div>
+</body>
+</html>

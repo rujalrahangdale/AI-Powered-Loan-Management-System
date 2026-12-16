@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phase 1 + Phase 2 Detailed Report</title>
+<style>
+  :root {
+    --navy: #102542; --blue: #1e6fd9; --teal: #0f9d8a; --amber: #d97706; --bg: #f5f8fc; --white: #ffffff; --line: #d9e3ee; --muted: #64748b;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--navy); }
+  .page { padding: 34px 42px 42px; }
+  .hero { background: linear-gradient(135deg, #102542 0%, #1e6fd9 48%, #0f9d8a 100%); color: white; border-radius: 24px; padding: 32px 36px; box-shadow: 0 18px 42px rgba(16,37,66,.18); }
+  h1 { margin: 0 0 10px; font-size: 34px; }
+  .sub { font-size: 14px; opacity: .92; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 22px; }
+  .card { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 18px; box-shadow: 0 10px 24px rgba(16,37,66,.05); }
+  .eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .kpi { font-size: 26px; font-weight: 700; margin-top: 6px; }
+  .chip { display: inline-block; margin-top: 10px; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .good { background: #d8f5ef; color: #0d7667; }
+  .warn { background: #fef3c7; color: #92400e; }
+  .section { margin-top: 22px; background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 22px; box-shadow: 0 10px 24px rgba(16,37,66,.05); }
+  h2 { margin: 0 0 14px; font-size: 22px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 11px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .07em; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .statusbars { margin-top: 10px; }
+  .label { font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
+  .bar { background: #e8eef6; height: 16px; border-radius: 999px; overflow: hidden; }
+  .fill1 { width: 100%; height: 100%; background: linear-gradient(90deg, #0f9d8a, #20c997); }
+  .fill2 { width: 90%; height: 100%; background: linear-gradient(90deg, #d97706, #f59e0b); }
+  .runtime { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .mini { background: linear-gradient(180deg, #ffffff, #f9fbfe); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="hero">
+      <h1>Phase 1 + Phase 2 Detailed Report</h1>
+      <div class="sub">POC-01 Loan Application Management System | Combined Delivery and Validation Summary | 2026-07-20</div>
+    </div>
+
+    <div class="grid">
+      <div class="card"><div class="eyebrow">Phase 1</div><div class="kpi">Complete</div><div class="chip good">27 / 27 Passed</div></div>
+      <div class="card"><div class="eyebrow">Phase 2</div><div class="kpi">Complete</div><div class="chip good">18 / 20 Passed</div></div>
+      <div class="card"><div class="eyebrow">Runtime</div><div class="kpi">3 / 3</div><div class="chip good">Services Running</div></div>
+      <div class="card"><div class="eyebrow">Sign-off</div><div class="kpi">Ready</div><div class="chip good">Both Phases Local-Ready</div></div>
+    </div>
+
+    <div class="section">
+      <h2>Delivery Overview</h2>
+      <div class="statusbars">
+        <div class="label">Phase 1 completion progress</div>
+        <div class="bar"><div class="fill1"></div></div>
+        <div class="label">Phase 2 validation progress</div>
+        <div class="bar"><div class="fill2"></div></div>
+      </div>
+    </div>
+
+    <div class="section two-col">
+      <div>
+        <h2>Phase 1 Summary</h2>
+        <table>
+          <thead><tr><th>Area</th><th>Status</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Authentication and protected routes</td><td>Complete</td><td>JWT flow operational</td></tr>
+            <tr><td>Applicant and application workflows</td><td>Complete</td><td>Create, list, detail, update</td></tr>
+            <tr><td>Status and document tracking</td><td>Complete</td><td>Audit support present</td></tr>
+            <tr><td>Dashboard and frontend integration</td><td>Complete</td><td>Running locally</td></tr>
+            <tr><td>Test results</td><td>27 passed</td><td>100% pass rate</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h2>Phase 2 Summary</h2>
+        <table>
+          <thead><tr><th>Area</th><th>Status</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>RAG pipeline files</td><td>Implemented</td><td>ingest.py, rag_chain.py, chatbot.py</td></tr>
+            <tr><td>Chatbot runtime</td><td>Running</td><td>localhost:8501</td></tr>
+            <tr><td>Persisted vector store</td><td>Complete</td><td>chroma_db created and validated</td></tr>
+            <tr><td>External LangSmith key</td><td>Optional</td><td>Only needed for hosted trace checks</td></tr>
+            <tr><td>Test results</td><td>18 passed</td><td>2 optional LangSmith-keyed skips</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Functional Runtime Status</h2>
+      <div class="runtime">
+        <div class="mini"><div class="eyebrow">Backend API</div><div class="kpi" style="font-size:20px;">7000</div><div>Running</div></div>
+        <div class="mini"><div class="eyebrow">API Docs</div><div class="kpi" style="font-size:20px;">/docs</div><div>Available</div></div>
+        <div class="mini"><div class="eyebrow">Frontend</div><div class="kpi" style="font-size:20px;">3000</div><div>Running</div></div>
+        <div class="mini"><div class="eyebrow">Chatbot</div><div class="kpi" style="font-size:20px;">8501</div><div>Running</div></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Next Actions</h2>
+      <table>
+        <thead><tr><th>Priority</th><th>Action</th><th>Reason</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Keep the local offline Phase 2 path as the default validation route</td><td>Supports repeatable local execution without external dependency blockers</td></tr>
+          <tr><td>2</td><td>Add a real LANGCHAIN_API_KEY only if hosted trace proof is required</td><td>This affects only the two optional LangSmith checks</td></tr>
+          <tr><td>3</td><td>Retain the rebuilt rag/chroma_db knowledge base</td><td>Retrieval and generation are now validated against it</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

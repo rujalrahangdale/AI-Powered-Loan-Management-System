@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phase 2 Detailed Report</title>
+<style>
+  :root {
+    --ink: #1b1b2f; --amber: #d97706; --orange: #f59e0b; --blue: #2563eb; --line: #e7ddcf; --bg: #fffaf3; --white: #ffffff; --muted: #6b7280;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: linear-gradient(180deg, #fffaf3, #fff7ed); color: var(--ink); }
+  .page { padding: 34px 42px 42px; }
+  .hero { background: linear-gradient(135deg, #7c2d12 0%, #d97706 58%, #2563eb 100%); color: white; border-radius: 22px; padding: 30px 34px; box-shadow: 0 18px 40px rgba(124,45,18,.18); }
+  h1 { margin: 0 0 10px; font-size: 34px; }
+  .sub { font-size: 14px; opacity: .92; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
+  .card { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 18px; box-shadow: 0 10px 24px rgba(124,45,18,.06); }
+  .eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .kpi { font-size: 30px; font-weight: 700; margin-top: 6px; }
+  .chip { display: inline-block; margin-top: 10px; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .chip.warn { background: #fef3c7; color: #92400e; }
+  .chip.info { background: #dbeafe; color: #1e40af; }
+  .section { margin-top: 22px; background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 22px; box-shadow: 0 10px 24px rgba(124,45,18,.05); }
+  h2 { margin: 0 0 14px; font-size: 22px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 11px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .07em; }
+  .two-col { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; }
+  .progress-wrap { background: #fdebd0; border-radius: 999px; height: 16px; overflow: hidden; margin-top: 12px; }
+  .progress { height: 100%; width: 90%; background: linear-gradient(90deg, #f59e0b, #f97316); }
+  .note { color: var(--muted); line-height: 1.55; }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="hero">
+      <h1>Phase 2 Detailed Report</h1>
+      <div class="sub">POC-01 Loan Application Management System | 2026-07-20 | RAG Application Validation</div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="eyebrow">Phase Status</div>
+        <div class="kpi">Complete</div>
+        <div class="chip info">Threshold Met</div>
+      </div>
+      <div class="card">
+        <div class="eyebrow">Tests Passed</div>
+        <div class="kpi">18 / 20</div>
+        <div class="chip info">90% Overall</div>
+      </div>
+      <div class="card">
+        <div class="eyebrow">External Skips</div>
+        <div class="kpi">2</div>
+        <div class="chip warn">LangSmith-Keyed</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Validation Progress</h2>
+      <div class="note">Phase 2 now passes the required threshold locally. The only remaining skips are the two LangSmith integration tests that require a real external tracing key.</div>
+      <div class="progress-wrap"><div class="progress"></div></div>
+    </div>
+
+    <div class="section two-col">
+      <div>
+        <h2>Implementation Status</h2>
+        <table>
+          <thead><tr><th>Capability</th><th>Status</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>RAG ingestion script</td><td>Implemented</td><td>rag/ingest.py present</td></tr>
+            <tr><td>RAG chain construction</td><td>Implemented</td><td>rag/rag_chain.py present</td></tr>
+            <tr><td>Chatbot UI</td><td>Implemented</td><td>rag/chatbot.py running on port 8501</td></tr>
+            <tr><td>User manual corpus</td><td>Implemented</td><td>rag/user_manual.md present</td></tr>
+            <tr><td>Vector store persistence</td><td>Complete</td><td>rag/chroma_db created and validated</td></tr>
+            <tr><td>Retrieval and generation tests</td><td>Complete</td><td>Passing in local validated mode</td></tr>
+            <tr><td>LangSmith trace tests</td><td>Optional external step</td><td>Need real LANGCHAIN_API_KEY</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h2>Execution Evidence</h2>
+        <table>
+          <thead><tr><th>Metric</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td>Collected tests</td><td>20</td></tr>
+            <tr><td>Passed</td><td>18</td></tr>
+            <tr><td>Failed</td><td>0</td></tr>
+            <tr><td>Skipped</td><td>2</td></tr>
+            <tr><td>Duration</td><td>2.26s</td></tr>
+            <tr><td>Pass rate overall</td><td>90%</td></tr>
+            <tr><td>Pass rate executed only</td><td>100%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Remaining External Skips</h2>
+      <table>
+        <thead><tr><th>Missing Prerequisite</th><th>Impact</th></tr></thead>
+        <tbody>
+          <tr><td>LANGCHAIN_API_KEY</td><td>Only blocks the two LangSmith integration checks</td></tr>
+          <tr><td>External LangSmith connectivity</td><td>Needed only for hosted trace verification</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>Runtime Verification</h2>
+      <div class="note">Streamlit chatbot is currently running at http://localhost:8501.</div>
+    </div>
+  </div>
+</body>
+</html>

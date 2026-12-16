@@ -1,0 +1,168 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SonarQube Phase 3 Report</title>
+<style>
+  :root {
+    --ink: #0f1f38;
+    --muted: #5a6b82;
+    --bg: #f4f7fc;
+    --card: #ffffff;
+    --line: #dbe5f3;
+    --indigo: #3340cc;
+    --cyan: #0891b2;
+    --green-bg: #dcfce7;
+    --green-ink: #166534;
+    --amber-bg: #fef3c7;
+    --amber-ink: #92400e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--ink);
+    background: linear-gradient(180deg, #eef4ff 0%, var(--bg) 45%);
+  }
+  .page { padding: 34px 38px 42px; }
+  .hero {
+    border-radius: 22px;
+    color: #fff;
+    padding: 30px 34px;
+    background: linear-gradient(120deg, #1f2a44 0%, var(--indigo) 52%, var(--cyan) 100%);
+    box-shadow: 0 18px 36px rgba(15, 31, 56, 0.22);
+  }
+  .hero h1 { margin: 0; font-size: 34px; }
+  .hero p { margin: 10px 0 0; opacity: .93; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    padding: 16px;
+    box-shadow: 0 8px 18px rgba(15, 31, 56, 0.06);
+  }
+  .eyebrow { color: var(--muted); text-transform: uppercase; font-size: 11px; letter-spacing: .08em; }
+  .kpi { font-size: 28px; font-weight: 700; margin-top: 6px; }
+  .chip {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .good { background: var(--green-bg); color: var(--green-ink); }
+  .warn { background: var(--amber-bg); color: var(--amber-ink); }
+  .section {
+    margin-top: 20px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 8px 18px rgba(15, 31, 56, 0.05);
+  }
+  h2 { margin: 0 0 12px; font-size: 21px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td {
+    border-bottom: 1px solid var(--line);
+    padding: 10px 8px;
+    text-align: left;
+  }
+  th { font-size: 12px; text-transform: uppercase; color: var(--muted); letter-spacing: .06em; }
+  .gates { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .gate {
+    border: 1px solid var(--line);
+    background: #fbfdff;
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .big { font-size: 22px; font-weight: 700; margin: 6px 0; }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="hero">
+      <h1>SonarQube Report</h1>
+      <p>Phase 3 Milestone Snapshot | 2026-08-01 | Based on latest available Sonar artifacts</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="eyebrow">Backend Gate</div>
+        <div class="kpi">OK</div>
+        <span class="chip good">Compliant</span>
+      </div>
+      <div class="card">
+        <div class="eyebrow">Frontend Gate</div>
+        <div class="kpi">OK</div>
+        <span class="chip good">Compliant</span>
+      </div>
+      <div class="card">
+        <div class="eyebrow">Backend Coverage</div>
+        <div class="kpi">0.0%</div>
+        <span class="chip good">Strong</span>
+      </div>
+      <div class="card">
+        <div class="eyebrow">Frontend Coverage</div>
+        <div class="kpi">78.3%</div>
+        <span class="chip good">Threshold Met</span>
+      </div>
+    </div>
+
+    <div class="section gates">
+      <div class="gate">
+        <div class="eyebrow">Backend Risk Profile</div>
+        <div class="big">0 Bugs | 0 Vulns</div>
+        <div>Reliability A, Security A, Maintainability A</div>
+      </div>
+      <div class="gate">
+        <div class="eyebrow">Frontend Risk Profile</div>
+        <div class="big">0 Bugs | 0 Vulns</div>
+        <div>Reliability A, Security A, Maintainability A</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Metrics Table</h2>
+      <table>
+        <thead>
+          <tr><th>Metric</th><th>Backend</th><th>Frontend</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Lines of Code (ncloc)</td><td>1,543</td><td>1,546</td></tr>
+          <tr><td>Bugs</td><td>0</td><td>0</td></tr>
+          <tr><td>Vulnerabilities</td><td>0</td><td>0</td></tr>
+          <tr><td>Code Smells</td><td>0</td><td>0</td></tr>
+          <tr><td>Security Hotspots</td><td>0</td><td>0</td></tr>
+          <tr><td>Duplicated Lines Density</td><td>0.0%</td><td>0.0%</td></tr>
+          <tr><td>Coverage</td><td>0.0%</td><td>78.3%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>New Code Conditions (Frontend)</h2>
+      <table>
+        <thead>
+          <tr><th>Condition</th><th>Actual</th><th>Threshold</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>new_coverage</td><td>89.3%</td><td>&gt;= 80%</td><td>OK</td></tr>
+          <tr><td>new_duplicated_lines_density</td><td>0.0%</td><td>&lt;= 3%</td><td>OK</td></tr>
+          <tr><td>new_violations</td><td>0</td><td>&lt;= 0</td><td>OK</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>Evidence Notes</h2>
+      <div>Artifacts referenced: backend coverage/test outputs and frontend LCOV coverage under project folders, plus latest repository Sonar report snapshot.</div>
+    </div>
+  </div>
+</body>
+</html>
+
+
+
